@@ -3,6 +3,9 @@
 # APPLIED MACHINE LEARNING CAPSTONE PROJECT
 # UNIVERSITY OF PETROLEUM AND ENERGY STUDIES (UPES)
 #
+# Team Members:
+# 1. Samriddhi Negi
+# 2. Riddhi Saxena
 #
 # Project Type: Regression
 # ============================================================
@@ -62,7 +65,9 @@ print("\nProject folders created successfully!")
 # Put your Kaggle CSV file inside the dataset folder.
 # Change the filename according to your downloaded CSV.
 
-df = pd.read_csv("dataset/used_car.csv")
+csv_path = "used_car.csv" if os.path.exists("used_car.csv") else "dataset/used_car.csv"
+
+df = pd.read_csv(csv_path)
 
 print("\nDataset loaded successfully!")
 
@@ -143,6 +148,10 @@ df[TARGET_COLUMN] = pd.to_numeric(
 
 df = df.dropna(subset=[TARGET_COLUMN])
 
+# Remove extreme price outlier (data entry error, about 188 crore).
+
+df = df[df[TARGET_COLUMN] < 5e7]
+
 print("\nTarget variable selected:", TARGET_COLUMN)
 
 
@@ -162,6 +171,14 @@ id_columns = [
 ]
 
 X = X.drop(columns=id_columns, errors="ignore")
+
+# Remove overall_cost (derived from price, causes data leakage)
+# and reg_number / title (identifier-like text columns).
+
+X = X.drop(
+    columns=["overall_cost", "reg_number", "title"],
+    errors="ignore"
+)
 
 # Remove unsupported data types.
 
