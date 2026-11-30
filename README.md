@@ -29,7 +29,7 @@ This project predicts the selling price of used cars using three regression mode
 |---|---|
 | Linear Regression | 0.833 |
 | Decision Tree Regressor | 0.872 |
-| **Random Forest Regressor** | **0.906** |
+| **Random Forest Regressor** | **0.905** |
 
 **Best model: Random Forest Regressor (R² ≈ 0.91)**
 
